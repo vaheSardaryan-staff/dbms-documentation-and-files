@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dental Clinic DBMS - UML Activity Diagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f9;
+    color: #1e3a5f;
+  }
+  .header {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 18px 32px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .header h1 { font-size: 22px; font-weight: 600; letter-spacing: 0.5px; }
+  .header p { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+  .diagram-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 30px 10px 60px;
+  }
+  svg text {
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+  .legend-box {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 16px 24px;
+    max-width: 700px;
+    margin: 0 auto 40px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .legend-box h3 { font-size: 15px; margin-bottom: 10px; color: #1e3a5f; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 24px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #333; }
+  .legend-swatch {
+    width: 32px; height: 18px; border-radius: 4px; border: 1.5px solid #999; flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Dental Clinic Database Management System</h1>
+  <p>UML Activity Diagram &mdash; Patient Workflow: Arrival to Payment</p>
+</div>
+
+<div class="diagram-wrapper">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="2900" viewBox="0 0 920 2900">
+  <defs>
+    <!-- Arrowhead marker -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse" fill="#333">
+      <path d="M 0 1 L 10 5 L 0 9 Z"/>
+    </marker>
+    <!-- Drop shadow filter -->
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- ============================================================ -->
+  <!-- SWIMLANE BACKGROUNDS                                         -->
+  <!-- ============================================================ -->
+  <!-- Reception lane -->
+  <rect x="20" y="60" width="290" height="2780" rx="8" fill="#ddeaf6" stroke="#a8c4e0" stroke-width="1"/>
+  <rect x="20" y="60" width="290" height="40" rx="8" fill="#1e3a5f"/>
+  <rect x="20" y="88" width="290" height="12" fill="#1e3a5f"/>
+  <text x="165" y="86" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">Reception</text>
+
+  <!-- Dentist lane -->
+  <rect x="315" y="60" width="290" height="2780" rx="8" fill="#d9f0d9" stroke="#8fc68f" stroke-width="1"/>
+  <rect x="315" y="60" width="290" height="40" rx="8" fill="#2d6a2e"/>
+  <rect x="315" y="88" width="290" height="12" fill="#2d6a2e"/>
+  <text x="460" y="86" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">Dentist</text>
+
+  <!-- Billing lane -->
+  <rect x="610" y="60" width="290" height="2780" rx="8" fill="#fdf6d8" stroke="#d4c87a" stroke-width="1"/>
+  <rect x="610" y="60" width="290" height="40" rx="8" fill="#8a7620"/>
+  <rect x="610" y="88" width="290" height="12" fill="#8a7620"/>
+  <text x="755" y="86" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">Billing</text>
+
+  <!-- ============================================================ -->
+  <!-- 1. START NODE                                                -->
+  <!-- ============================================================ -->
+  <circle cx="165" cy="140" r="12" fill="#1a1a1a"/>
+
+  <!-- Arrow: Start -> Patient Arrives -->
+  <line x1="165" y1="152" x2="165" y2="180" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- 2. PATIENT ARRIVES AT CLINIC                                 -->
+  <!-- ============================================================ -->
+  <rect x="75" y="182" width="180" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="165" y="207" text-anchor="middle" fill="#1e3a5f" font-size="13" font-weight="500">Patient Arrives at Clinic</text>
+
+  <!-- Arrow: Patient Arrives -> New Patient? -->
+  <line x1="165" y1="222" x2="165" y2="260" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- 3. DECISION: New Patient?                                    -->
+  <!-- ============================================================ -->
+  <polygon points="165,262 220,300 165,338 110,300" fill="#fff9db" stroke="#b8860b" stroke-width="2" filter="url(#shadow)"/>
+  <text x="165" y="296" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="600">New</text>
+  <text x="165" y="310" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="600">Patient?</text>
+
+  <!-- [Yes] branch -> Register Patient (goes right then down) -->
+  <line x1="220" y1="300" x2="268" y2="300" stroke="#333" stroke-width="1.5"/>
+  <line x1="268" y1="300" x2="268" y2="360" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="235" y="293" fill="#2e7d32" font-size="11" font-weight="600">[Yes]</text>
+
+  <!-- Register Patient -->
+  <rect x="193" y="362" width="150" height="38" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="268" y="385" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="500">Register Patient</text>
+
+  <!-- Arrow: Register -> Record Medical History -->
+  <line x1="268" y1="400" x2="268" y2="420" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Record Medical History -->
+  <rect x="178" y="422" width="180" height="38" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="268" y="445" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="500">Record Medical History</text>
+
+  <!-- Arrow: Record Medical History -> Merge -->
+  <line x1="268" y1="460" x2="268" y2="490" stroke="#333" stroke-width="1.5"/>
+  <line x1="268" y1="490" x2="165" y2="490" stroke="#333" stroke-width="1.5"/>
+  <line x1="165" y1="490" x2="165" y2="510" stroke="#333" stroke-width="1.5"/>
+
+  <!-- [No] branch -> straight down to merge -->
+  <line x1="165" y1="338" x2="165" y2="510" stroke="#333" stroke-width="1.5"/>
+  <text x="100" y="355" fill="#c62828" font-size="11" font-weight="600">[No]</text>
+
+  <!-- Merge diamond (small) -->
+  <polygon points="165,510 180,520 165,530 150,520" fill="#fff9db" stroke="#b8860b" stroke-width="1.5"/>
+
+  <!-- Arrow: Merge -> Check-in -->
+  <line x1="165" y1="530" x2="165" y2="555" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- 4. CHECK-IN AT RECEPTION                                     -->
+  <!-- ============================================================ -->
+  <rect x="70" y="557" width="190" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="165" y="581" text-anchor="middle" fill="#1e3a5f" font-size="13" font-weight="500">Check-in at Reception</text>
+
+  <!-- Arrow: Check-in -> Has Appointment? -->
+  <line x1="165" y1="597" x2="165" y2="635" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- 5. DECISION: Has Appointment?                                -->
+  <!-- ============================================================ -->
+  <polygon points="165,637 230,680 165,723 100,680" fill="#fff9db" stroke="#b8860b" stroke-width="2" filter="url(#shadow)"/>
+  <text x="165" y="675" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="600">Has</text>
+  <text x="165" y="689" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="600">Appt?</text>
+
+  <!-- [Yes] -> Verify Appointment Details (right branch) -->
+  <line x1="230" y1="680" x2="275" y2="680" stroke="#333" stroke-width="1.5"/>
+  <line x1="275" y1="680" x2="275" y2="740" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="240" y="673" fill="#2e7d32" font-size="11" font-weight="600">[Yes]</text>
+
+  <!-- Verify Appointment Details -->
+  <rect x="178" y="742" width="194" height="38" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="275" y="765" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="500">Verify Appointment Details</text>
+
+  <!-- Arrow: Verify -> Merge -->
+  <line x1="275" y1="780" x2="275" y2="810" stroke="#333" stroke-width="1.5"/>
+  <line x1="275" y1="810" x2="165" y2="810" stroke="#333" stroke-width="1.5"/>
+  <line x1="165" y1="810" x2="165" y2="830" stroke="#333" stroke-width="1.5"/>
+
+  <!-- [No] -> Schedule Walk-in (left branch) -->
+  <line x1="100" y1="680" x2="60" y2="680" stroke="#333" stroke-width="1.5"/>
+  <line x1="60" y1="680" x2="60" y2="740" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="62" y="673" fill="#c62828" font-size="11" font-weight="600">[No]</text>
+
+  <!-- Schedule Walk-in Appointment -->
+  <rect x="-20" y="742" width="160" height="52" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="60" y="763" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="500">Schedule Walk-in</text>
+  <text x="60" y="778" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="500">Appointment</text>
+
+  <!-- Arrow: Walk-in -> Merge -->
+  <line x1="60" y1="794" x2="60" y2="810" stroke="#333" stroke-width="1.5"/>
+  <line x1="60" y1="810" x2="150" y2="810" stroke="#333" stroke-width="1.5"/>
+
+  <!-- Merge diamond -->
+  <polygon points="165,830 180,840 165,850 150,840" fill="#fff9db" stroke="#b8860b" stroke-width="1.5"/>
+
+  <!-- Arrow: Merge -> Assign to Dentist -->
+  <line x1="165" y1="850" x2="165" y2="875" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- 6. ASSIGN TO DENTIST                                         -->
+  <!-- ============================================================ -->
+  <rect x="75" y="877" width="180" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="165" y="901" text-anchor="middle" fill="#1e3a5f" font-size="13" font-weight="500">Assign to Dentist</text>
+
+  <!-- Arrow: Assign -> cross into Dentist lane -->
+  <line x1="165" y1="917" x2="165" y2="940" stroke="#333" stroke-width="1.5"/>
+  <line x1="165" y1="940" x2="460" y2="940" stroke="#333" stroke-width="1.5"/>
+  <line x1="460" y1="940" x2="460" y2="965" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- 7. FORK BAR                                                  -->
+  <!-- ============================================================ -->
+  <rect x="335" y="967" width="250" height="5" rx="2" fill="#1a1a1a"/>
+
+  <!-- Left branch: Create Visit Record -->
+  <line x1="400" y1="972" x2="400" y2="1005" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="325" y="1007" width="150" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="400" y="1031" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="500">Create Visit Record</text>
+
+  <!-- Right branch: Review Medical History -->
+  <line x1="520" y1="972" x2="520" y2="1005" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="435" y="1007" width="170" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="520" y="1031" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="500">Review Medical History</text>
+
+  <!-- ============================================================ -->
+  <!-- 8. JOIN BAR                                                  -->
+  <!-- ============================================================ -->
+  <!-- Left branch down to join -->
+  <line x1="400" y1="1047" x2="400" y2="1085" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- Right branch down to join -->
+  <line x1="520" y1="1047" x2="520" y2="1085" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="335" y="1087" width="250" height="5" rx="2" fill="#1a1a1a"/>
+
+  <!-- Arrow: Join -> Examination -->
+  <line x1="460" y1="1092" x2="460" y2="1125" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- 9. EXAMINATION & DIAGNOSIS                                   -->
+  <!-- ============================================================ -->
+  <rect x="355" y="1127" width="210" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="460" y="1151" text-anchor="middle" fill="#1e3a5f" font-size="13" font-weight="500">Examination &amp; Diagnosis</text>
+
+  <!-- Arrow: Examination -> Treatment Needed? -->
+  <line x1="460" y1="1167" x2="460" y2="1205" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- 10. DECISION: Treatment Needed?                              -->
+  <!-- ============================================================ -->
+  <polygon points="460,1207 530,1250 460,1293 390,1250" fill="#fff9db" stroke="#b8860b" stroke-width="2" filter="url(#shadow)"/>
+  <text x="460" y="1245" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="600">Treatment</text>
+  <text x="460" y="1259" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="600">Needed?</text>
+
+  <!-- [Yes] -> Select Service(s) (down) -->
+  <line x1="460" y1="1293" x2="460" y2="1325" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="470" y="1312" fill="#2e7d32" font-size="11" font-weight="600">[Yes]</text>
+
+  <!-- Select Service(s) from Catalog -->
+  <rect x="348" y="1327" width="224" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="460" y="1351" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="500">Select Service(s) from Catalog</text>
+
+  <!-- Arrow: Select -> Perform Treatment -->
+  <line x1="460" y1="1367" x2="460" y2="1395" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Perform Treatment -->
+  <rect x="365" y="1397" width="190" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="460" y="1421" text-anchor="middle" fill="#1e3a5f" font-size="13" font-weight="500">Perform Treatment</text>
+
+  <!-- Arrow: Perform -> Record Teeth Treated -->
+  <line x1="460" y1="1437" x2="460" y2="1465" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Record Teeth Treated -->
+  <rect x="360" y="1467" width="200" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="460" y="1491" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="500">Record Teeth Treated</text>
+
+  <!-- Arrow: Record Teeth -> Merge -->
+  <line x1="460" y1="1507" x2="460" y2="1545" stroke="#333" stroke-width="1.5"/>
+
+  <!-- [No] branch -> right, then down to merge -->
+  <line x1="530" y1="1250" x2="580" y2="1250" stroke="#333" stroke-width="1.5"/>
+  <line x1="580" y1="1250" x2="580" y2="1545" stroke="#333" stroke-width="1.5"/>
+  <line x1="580" y1="1545" x2="475" y2="1545" stroke="#333" stroke-width="1.5"/>
+  <text x="538" y="1243" fill="#c62828" font-size="11" font-weight="600">[No]</text>
+
+  <!-- Merge diamond -->
+  <polygon points="460,1545 475,1555 460,1565 445,1555" fill="#fff9db" stroke="#b8860b" stroke-width="1.5"/>
+
+  <!-- Arrow: Merge -> Complete Visit Record -->
+  <line x1="460" y1="1565" x2="460" y2="1595" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- 11. COMPLETE VISIT RECORD                                    -->
+  <!-- ============================================================ -->
+  <rect x="355" y="1597" width="210" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="460" y="1621" text-anchor="middle" fill="#1e3a5f" font-size="13" font-weight="500">Complete Visit Record</text>
+
+  <!-- Arrow: Complete Visit -> cross into Billing lane -> Generate Invoice -->
+  <line x1="460" y1="1637" x2="460" y2="1660" stroke="#333" stroke-width="1.5"/>
+  <line x1="460" y1="1660" x2="755" y2="1660" stroke="#333" stroke-width="1.5"/>
+  <line x1="755" y1="1660" x2="755" y2="1695" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- 12. GENERATE INVOICE                                         -->
+  <!-- ============================================================ -->
+  <rect x="665" y="1697" width="180" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="755" y="1721" text-anchor="middle" fill="#1e3a5f" font-size="13" font-weight="500">Generate Invoice</text>
+
+  <!-- Arrow: Invoice -> Payment Now? -->
+  <line x1="755" y1="1737" x2="755" y2="1775" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- 13. DECISION: Payment Now?                                   -->
+  <!-- ============================================================ -->
+  <polygon points="755,1777 820,1820 755,1863 690,1820" fill="#fff9db" stroke="#b8860b" stroke-width="2" filter="url(#shadow)"/>
+  <text x="755" y="1815" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="600">Payment</text>
+  <text x="755" y="1829" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="600">Now?</text>
+
+  <!-- [Yes] -> Process Payment (down) -->
+  <line x1="755" y1="1863" x2="755" y2="1900" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="765" y="1885" fill="#2e7d32" font-size="11" font-weight="600">[Yes]</text>
+
+  <!-- Process Payment -->
+  <rect x="670" y="1902" width="170" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="755" y="1926" text-anchor="middle" fill="#1e3a5f" font-size="13" font-weight="500">Process Payment</text>
+
+  <!-- Arrow: Process Payment -> Fully Paid? -->
+  <line x1="755" y1="1942" x2="755" y2="1975" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- DECISION: Fully Paid? -->
+  <polygon points="755,1977 815,2015 755,2053 695,2015" fill="#fff9db" stroke="#b8860b" stroke-width="2" filter="url(#shadow)"/>
+  <text x="755" y="2011" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="600">Fully</text>
+  <text x="755" y="2025" text-anchor="middle" fill="#6b5900" font-size="11" font-weight="600">Paid?</text>
+
+  <!-- [Yes] -> Mark Invoice as Paid (left) -->
+  <line x1="695" y1="2015" x2="645" y2="2015" stroke="#333" stroke-width="1.5"/>
+  <line x1="645" y1="2015" x2="645" y2="2070" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="648" y="2008" fill="#2e7d32" font-size="11" font-weight="600">[Yes]</text>
+
+  <!-- Mark Invoice as Paid -->
+  <rect x="555" y="2072" width="180" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="645" y="2096" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="500">Mark Invoice as Paid</text>
+
+  <!-- [No] -> Record Partial Payment (right) -->
+  <line x1="815" y1="2015" x2="865" y2="2015" stroke="#333" stroke-width="1.5"/>
+  <line x1="865" y1="2015" x2="865" y2="2070" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="823" y="2008" fill="#c62828" font-size="11" font-weight="600">[No]</text>
+
+  <!-- Record Partial Payment -->
+  <rect x="770" y="2072" width="190" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="865" y="2096" text-anchor="middle" fill="#1e3a5f" font-size="12" font-weight="500">Record Partial Payment</text>
+
+  <!-- Both converge to merge -->
+  <line x1="645" y1="2112" x2="645" y2="2145" stroke="#333" stroke-width="1.5"/>
+  <line x1="645" y1="2145" x2="750" y2="2145" stroke="#333" stroke-width="1.5"/>
+  <line x1="865" y1="2112" x2="865" y2="2145" stroke="#333" stroke-width="1.5"/>
+  <line x1="865" y1="2145" x2="770" y2="2145" stroke="#333" stroke-width="1.5"/>
+
+  <!-- [No] Payment Now -> Mark Invoice as Issued -->
+  <line x1="690" y1="1820" x2="630" y2="1820" stroke="#333" stroke-width="1.5"/>
+  <line x1="630" y1="1820" x2="630" y2="2180" stroke="#333" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="633" y="1813" fill="#c62828" font-size="11" font-weight="600">[No]</text>
+
+  <!-- Mark Invoice as Issued -->
+  <rect x="620" y="2180" width="180" height="52" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="710" y="2201" text-anchor="middle" fill="#1e3a5f" font-size="11" font-weight="500">Mark Invoice as Issued</text>
+  <text x="710" y="2216" text-anchor="middle" fill="#1e3a5f" font-size="11" font-weight="500">(Due in 14 days)</text>
+
+  <!-- Merge all payment branches -->
+  <!-- Merge diamond for payment -->
+  <polygon points="755,2270 770,2280 755,2290 740,2280" fill="#fff9db" stroke="#b8860b" stroke-width="1.5"/>
+
+  <!-- Yes-branch merge line down -->
+  <line x1="755" y1="2145" x2="755" y2="2270" stroke="#333" stroke-width="1.5"/>
+
+  <!-- No-branch (issued) merge line -->
+  <line x1="710" y1="2232" x2="710" y2="2255" stroke="#333" stroke-width="1.5"/>
+  <line x1="710" y1="2255" x2="755" y2="2255" stroke="#333" stroke-width="1.5"/>
+  <line x1="755" y1="2255" x2="755" y2="2270" stroke="#333" stroke-width="1.5"/>
+
+  <!-- Arrow: Merge -> Schedule Follow-up -->
+  <line x1="755" y1="2290" x2="755" y2="2330" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- 14. SCHEDULE FOLLOW-UP                                       -->
+  <!-- ============================================================ -->
+  <rect x="640" y="2332" width="230" height="40" rx="12" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2" filter="url(#shadow)"/>
+  <text x="755" y="2356" text-anchor="middle" fill="#1e3a5f" font-size="13" font-weight="500">Schedule Follow-up (if needed)</text>
+
+  <!-- Arrow: Follow-up -> End -->
+  <line x1="755" y1="2372" x2="755" y2="2415" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- 15. END NODE (UML Final Node)                                -->
+  <!-- ============================================================ -->
+  <circle cx="755" cy="2435" r="14" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+  <circle cx="755" cy="2435" r="8" fill="#1a1a1a"/>
+
+  <!-- ============================================================ -->
+  <!-- LANE TRANSITION ANNOTATIONS                                  -->
+  <!-- ============================================================ -->
+  <!-- Dashed separator emphasis at lane crossings -->
+  <line x1="310" y1="930" x2="310" y2="950" stroke="#666" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="605" y1="1650" x2="605" y2="1670" stroke="#666" stroke-width="1" stroke-dasharray="3,3"/>
+
+</svg>
+</div>
+
+<!-- Legend -->
+<div class="legend-box">
+  <h3>Legend</h3>
+  <div class="legend-row">
+    <div class="legend-item">
+      <svg width="28" height="18"><circle cx="9" cy="9" r="7" fill="#1a1a1a"/></svg>
+      <span>Initial Node (Start)</span>
+    </div>
+    <div class="legend-item">
+      <svg width="28" height="18"><circle cx="9" cy="9" r="8" fill="none" stroke="#1a1a1a" stroke-width="2"/><circle cx="9" cy="9" r="5" fill="#1a1a1a"/></svg>
+      <span>Final Node (End)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:#e8f0fe; border-color:#1e3a5f; border-radius:8px;"></div>
+      <span>Activity</span>
+    </div>
+    <div class="legend-item">
+      <svg width="32" height="22"><polygon points="16,1 31,11 16,21 1,11" fill="#fff9db" stroke="#b8860b" stroke-width="1.5"/></svg>
+      <span>Decision / Merge</span>
+    </div>
+    <div class="legend-item">
+      <svg width="32" height="18"><rect x="2" y="7" width="28" height="4" rx="1" fill="#1a1a1a"/></svg>
+      <span>Fork / Join Bar</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:#ddeaf6; border-color:#a8c4e0;"></div>
+      <span>Reception Lane</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:#d9f0d9; border-color:#8fc68f;"></div>
+      <span>Dentist Lane</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:#fdf6d8; border-color:#d4c87a;"></div>
+      <span>Billing Lane</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Clinic DBMS - UML Use Case Diagram</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f7fb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+        .header {
+            width: 100%;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            color: #fff;
+            padding: 18px 0 14px 0;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(30,58,95,0.18);
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .header p {
+            font-size: 13px;
+            opacity: 0.82;
+            margin-top: 3px;
+        }
+        .diagram-container {
+            margin-top: 24px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(30,58,95,0.10);
+            padding: 18px;
+        }
+        /* SVG text defaults */
+        svg text {
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Dental Clinic Database Management System</h1>
+    <p>UML Use-Case Diagram</p>
+</div>
+
+<div class="diagram-container">
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="950" viewBox="0 0 1300 950">
+    <defs>
+        <style>
+            .actor-label { font-size: 13px; font-weight: 600; fill: #1e3a5f; text-anchor: middle; font-family: 'Segoe UI', Arial, sans-serif; }
+            .uc-text { font-size: 11.5px; fill: #1e3a5f; text-anchor: middle; dominant-baseline: central; font-family: 'Segoe UI', Arial, sans-serif; }
+            .uc-text-sm { font-size: 10.5px; fill: #1e3a5f; text-anchor: middle; dominant-baseline: central; font-family: 'Segoe UI', Arial, sans-serif; }
+            .sys-title { font-size: 16px; font-weight: 700; fill: #1e3a5f; text-anchor: middle; font-family: 'Segoe UI', Arial, sans-serif; }
+            .assoc { stroke: #1e3a5f; stroke-width: 1.5; fill: none; }
+            .dep { stroke: #1e3a5f; stroke-width: 1.3; fill: none; stroke-dasharray: 7,4; }
+            .dep-label { font-size: 10px; fill: #555; text-anchor: middle; font-style: italic; font-family: 'Segoe UI', Arial, sans-serif; }
+            .legend-text { font-size: 11px; fill: #333; font-family: 'Segoe UI', Arial, sans-serif; }
+            .legend-title { font-size: 12px; fill: #1e3a5f; font-weight: 600; font-family: 'Segoe UI', Arial, sans-serif; }
+        </style>
+        <!-- arrowhead for dependency lines -->
+        <marker id="arrowD" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L8,3 L0,6" fill="none" stroke="#1e3a5f" stroke-width="1"/>
+        </marker>
+    </defs>
+
+    <!-- ============================================================ -->
+    <!-- SYSTEM BOUNDARY                                              -->
+    <!-- ============================================================ -->
+    <rect x="220" y="30" width="860" height="830" rx="18" ry="18"
+          fill="#f0f5ff" stroke="#1e3a5f" stroke-width="2.5"/>
+    <text x="650" y="62" class="sys-title">Dental Clinic Management System</text>
+
+    <!-- ============================================================ -->
+    <!-- STICK FIGURE HELPER: reused via <use> is verbose, so inline  -->
+    <!-- ============================================================ -->
+
+    <!-- ==================== LEFT ACTORS ========================== -->
+
+    <!-- ADMIN actor  x=90 y=155 -->
+    <circle cx="90" cy="130" r="16" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="90" y1="146" x2="90" y2="190" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="65" y1="165" x2="115" y2="165" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="90" y1="190" x2="65" y2="220" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="90" y1="190" x2="115" y2="220" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="90" y="240" class="actor-label">Admin</text>
+
+    <!-- RECEPTIONIST actor  x=90 y=480 -->
+    <circle cx="90" cy="440" r="16" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="90" y1="456" x2="90" y2="500" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="65" y1="475" x2="115" y2="475" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="90" y1="500" x2="65" y2="530" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="90" y1="500" x2="115" y2="530" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="90" y="550" class="actor-label">Receptionist</text>
+
+    <!-- ==================== RIGHT ACTORS ========================= -->
+
+    <!-- DENTIST actor  x=1210 y=220 -->
+    <circle cx="1210" cy="195" r="16" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="1210" y1="211" x2="1210" y2="255" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="1185" y1="230" x2="1235" y2="230" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="1210" y1="255" x2="1185" y2="285" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="1210" y1="255" x2="1235" y2="285" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="1210" y="305" class="actor-label">Dentist</text>
+
+    <!-- PATIENT actor  x=1210 y=580 -->
+    <circle cx="1210" cy="555" r="16" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="1210" y1="571" x2="1210" y2="615" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="1185" y1="590" x2="1235" y2="590" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="1210" y1="615" x2="1185" y2="645" stroke="#1e3a5f" stroke-width="2"/>
+    <line x1="1210" y1="615" x2="1235" y2="645" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="1210" y="665" class="actor-label">Patient</text>
+
+    <!-- ============================================================ -->
+    <!-- USE CASE ELLIPSES                                            -->
+    <!-- ============================================================ -->
+
+    <!-- ---- Admin use cases (column ~380, y 100-310) ---- -->
+    <ellipse cx="380" cy="110" rx="110" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="380" y="110" class="uc-text">Manage Users &amp; Roles</text>
+
+    <ellipse cx="380" cy="175" rx="110" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="380" y="175" class="uc-text">Manage Service Catalog</text>
+
+    <ellipse cx="380" cy="240" rx="110" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="380" y="240" class="uc-text">View System Reports</text>
+
+    <ellipse cx="380" cy="305" rx="115" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="380" y="305" class="uc-text">Manage Access Control (DCL)</text>
+
+    <!-- ---- Receptionist use cases (column ~400, y 400-720) ---- -->
+    <ellipse cx="400" cy="400" rx="100" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="400" y="400" class="uc-text">Register Patient</text>
+
+    <ellipse cx="400" cy="468" rx="110" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="400" y="468" class="uc-text">Schedule Appointment</text>
+
+    <ellipse cx="400" cy="536" rx="105" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="400" y="536" class="uc-text">Cancel Appointment</text>
+
+    <ellipse cx="400" cy="604" rx="100" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="400" y="604" class="uc-text">Generate Invoice</text>
+
+    <ellipse cx="400" cy="672" rx="95" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="400" y="672" class="uc-text">Process Payment</text>
+
+    <ellipse cx="400" cy="740" rx="108" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="400" y="740" class="uc-text">View Monthly Revenue</text>
+
+    <!-- ---- Dentist use cases (column ~870, y 130-440) ---- -->
+    <ellipse cx="870" cy="140" rx="105" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="870" y="140" class="uc-text">View Patient List</text>
+
+    <ellipse cx="870" cy="210" rx="120" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="870" y="210" class="uc-text">View Appointment Schedule</text>
+
+    <ellipse cx="870" cy="280" rx="115" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="870" y="280" class="uc-text">Record Visit &amp; Diagnosis</text>
+
+    <ellipse cx="870" cy="350" rx="105" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="870" y="350" class="uc-text">Perform Treatment</text>
+
+    <ellipse cx="870" cy="420" rx="115" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="870" y="420" class="uc-text">Record Treatment Teeth</text>
+
+    <ellipse cx="870" cy="490" rx="108" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="870" y="490" class="uc-text">View Medical History</text>
+
+    <!-- ---- Patient use cases (column ~870, y 570-740) ---- -->
+    <ellipse cx="870" cy="580" rx="110" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="870" y="580" class="uc-text">Request Appointment</text>
+
+    <ellipse cx="870" cy="645" rx="115" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="870" y="645" class="uc-text">View Treatment History</text>
+
+    <ellipse cx="870" cy="710" rx="95" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="870" y="710" class="uc-text">Make Payment</text>
+
+    <ellipse cx="870" cy="775" rx="110" ry="26" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="870" y="775" class="uc-text">Update Personal Info</text>
+
+    <!-- ---- Internal / included use cases ---- -->
+    <ellipse cx="640" cy="510" rx="120" ry="24" fill="#fdf6e3" stroke="#1e3a5f" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="640" y="510" class="uc-text-sm">Check Patient Availability</text>
+
+    <ellipse cx="640" cy="650" rx="120" ry="24" fill="#fdf6e3" stroke="#1e3a5f" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="640" y="650" class="uc-text-sm">Calculate Treatment Total</text>
+
+    <!-- ============================================================ -->
+    <!-- ASSOCIATION LINES  (solid)                                   -->
+    <!-- ============================================================ -->
+
+    <!-- Admin -> his use cases -->
+    <line x1="115" y1="175" x2="270" y2="110" class="assoc"/>
+    <line x1="115" y1="185" x2="270" y2="175" class="assoc"/>
+    <line x1="115" y1="195" x2="270" y2="240" class="assoc"/>
+    <line x1="115" y1="205" x2="265" y2="305" class="assoc"/>
+
+    <!-- Receptionist -> her use cases -->
+    <line x1="115" y1="470" x2="300" y2="400" class="assoc"/>
+    <line x1="115" y1="480" x2="290" y2="468" class="assoc"/>
+    <line x1="115" y1="490" x2="295" y2="536" class="assoc"/>
+    <line x1="115" y1="500" x2="300" y2="604" class="assoc"/>
+    <line x1="115" y1="510" x2="305" y2="672" class="assoc"/>
+    <line x1="115" y1="520" x2="292" y2="740" class="assoc"/>
+
+    <!-- Receptionist -> View Patient List (shared with Dentist) -->
+    <line x1="115" y1="460" x2="765" y2="140" class="assoc"/>
+
+    <!-- Dentist -> his use cases -->
+    <line x1="1185" y1="225" x2="975" y2="140" class="assoc"/>
+    <line x1="1185" y1="235" x2="990" y2="210" class="assoc"/>
+    <line x1="1185" y1="248" x2="985" y2="280" class="assoc"/>
+    <line x1="1185" y1="260" x2="975" y2="350" class="assoc"/>
+    <line x1="1185" y1="270" x2="985" y2="420" class="assoc"/>
+    <line x1="1185" y1="280" x2="978" y2="490" class="assoc"/>
+
+    <!-- Patient -> her use cases -->
+    <line x1="1185" y1="580" x2="980" y2="580" class="assoc"/>
+    <line x1="1185" y1="595" x2="985" y2="645" class="assoc"/>
+    <line x1="1185" y1="610" x2="965" y2="710" class="assoc"/>
+    <line x1="1185" y1="625" x2="980" y2="775" class="assoc"/>
+
+    <!-- Receptionist -> Make Payment / Process Payment (shared use case) -->
+    <!-- Process Payment (Receptionist) and Make Payment (Patient) are the same concept -->
+    <line x1="115" y1="505" x2="775" y2="710" class="assoc"/>
+
+    <!-- ============================================================ -->
+    <!-- DEPENDENCY LINES (dashed) with labels                        -->
+    <!-- ============================================================ -->
+
+    <!-- Schedule Appointment --<<include>>--> Check Patient Availability -->
+    <!-- include: arrow from base to included, i.e. Schedule Appointment -> Check Patient Availability -->
+    <line x1="490" y1="485" x2="535" y2="500" class="dep" marker-end="url(#arrowD)"/>
+    <rect x="472" y="478" width="76" height="15" rx="3" fill="#fff" fill-opacity="0.9" stroke="none"/>
+    <text x="510" y="489" class="dep-label">&lt;&lt;include&gt;&gt;</text>
+
+    <!-- Generate Invoice --<<include>>--> Calculate Treatment Total -->
+    <!-- include: arrow from base to included, i.e. Generate Invoice -> Calculate Treatment Total -->
+    <line x1="488" y1="620" x2="535" y2="640" class="dep" marker-end="url(#arrowD)"/>
+    <rect x="470" y="618" width="76" height="15" rx="3" fill="#fff" fill-opacity="0.9" stroke="none"/>
+    <text x="508" y="629" class="dep-label">&lt;&lt;include&gt;&gt;</text>
+
+    <!-- Record Treatment Teeth --<<extend>>--> Perform Treatment -->
+    <!-- extend: arrow from extending to base, i.e. Record Treatment Teeth -> Perform Treatment -->
+    <line x1="870" y1="394" x2="870" y2="376" class="dep" marker-end="url(#arrowD)"/>
+    <rect x="826" y="379" width="76" height="15" rx="3" fill="#fff" fill-opacity="0.9" stroke="none"/>
+    <text x="864" y="389" class="dep-label">&lt;&lt;extend&gt;&gt;</text>
+
+    <!-- ============================================================ -->
+    <!-- LEGEND                                                       -->
+    <!-- ============================================================ -->
+    <rect x="310" y="885" width="680" height="52" rx="10" ry="10" fill="#fff" stroke="#1e3a5f" stroke-width="1.2"/>
+    <text x="340" y="905" class="legend-title">Legend:</text>
+
+    <!-- Actor -->
+    <circle cx="405" cy="900" r="6" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+    <line x1="405" y1="906" x2="405" y2="916" stroke="#1e3a5f" stroke-width="1.5"/>
+    <line x1="397" y1="910" x2="413" y2="910" stroke="#1e3a5f" stroke-width="1.5"/>
+    <line x1="405" y1="916" x2="399" y2="924" stroke="#1e3a5f" stroke-width="1.5"/>
+    <line x1="405" y1="916" x2="411" y2="924" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="424" y="914" class="legend-text">Actor</text>
+
+    <!-- Use Case -->
+    <ellipse cx="500" cy="911" rx="28" ry="13" fill="#e8f0fe" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="546" y="915" class="legend-text">Use Case</text>
+
+    <!-- Association -->
+    <line x1="610" y1="911" x2="650" y2="911" stroke="#1e3a5f" stroke-width="1.5"/>
+    <text x="660" y="915" class="legend-text">Association</text>
+
+    <!-- Include -->
+    <line x1="748" y1="905" x2="788" y2="905" stroke="#1e3a5f" stroke-width="1.3" stroke-dasharray="7,4"/>
+    <text x="748" y="927" class="dep-label">&lt;&lt;include&gt;&gt;</text>
+    <text x="806" y="915" class="legend-text">Include</text>
+
+    <!-- Extend -->
+    <line x1="870" y1="905" x2="910" y2="905" stroke="#1e3a5f" stroke-width="1.3" stroke-dasharray="7,4"/>
+    <text x="870" y="927" class="dep-label">&lt;&lt;extend&gt;&gt;</text>
+    <text x="928" y="915" class="legend-text">Extend</text>
+
+</svg>
+</div>
+
+</body>
+</html>
